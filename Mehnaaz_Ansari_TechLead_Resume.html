@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mehnaaz Ansari — Tech Lead</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#12151a;
+    --panel:#1a1e26;
+    --sidebar:#15181e;
+    --border:#262b34;
+    --border-soft:#1f232b;
+    --text:#dfe3e8;
+    --text-muted:#7c8291;
+    --text-faint:#4d525e;
+    --amber:#f5b942;
+    --blue:#58a6ff;
+    --green:#56d364;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'IBM Plex Sans', sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  a{color:var(--blue);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+
+  /* ---------- HERO TERMINAL ---------- */
+  .hero{
+    max-width:980px;
+    margin:0 auto;
+    padding:48px 24px 16px;
+  }
+  .term{
+    background:#0c0e12;
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:20px 22px;
+    font-family:var(--mono);
+    font-size:14px;
+    line-height:1.75;
+    box-shadow:0 20px 60px -20px rgba(0,0,0,0.6);
+  }
+  .term .dot-row{display:flex;gap:7px;margin-bottom:14px;}
+  .term .dot{width:11px;height:11px;border-radius:50%;}
+  .dot.r{background:#ff5f57;} .dot.y{background:#febc2e;} .dot.g{background:#28c840;}
+  .term .prompt{color:var(--green);}
+  .term .path{color:var(--blue);}
+  .term .out{color:var(--text-muted);}
+  .term .caret{display:inline-block;width:8px;height:16px;background:var(--amber);vertical-align:-3px;animation:blink 1s steps(1) infinite;}
+  @keyframes blink{50%{opacity:0;}}
+  #bootline2, #bootline3, #hero-title, #hero-tagline{opacity:0;}
+
+  .hero-name{
+    font-family:var(--mono);
+    font-size:15px;
+    color:var(--amber);
+  }
+
+  /* ---------- IDE SHELL ---------- */
+  .ide-wrap{
+    max-width:980px;
+    margin:18px auto 60px;
+    padding:0 24px;
+  }
+  .ide{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 30px 80px -30px rgba(0,0,0,0.7);
+  }
+  .titlebar{
+    display:flex;align-items:center;gap:10px;
+    background:#181c23;
+    border-bottom:1px solid var(--border);
+    padding:10px 14px;
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--text-muted);
+  }
+  .titlebar .dot-row{display:flex;gap:7px;margin-right:6px;}
+  .titlebar .dot{width:10px;height:10px;border-radius:50%;}
+  .titlebar .file-label{color:var(--text);}
+  .titlebar .file-label .ext{color:var(--text-faint);}
+
+  .ide-body{display:flex;min-height:520px;}
+
+  /* Sidebar */
+  .sidebar{
+    width:230px;
+    flex-shrink:0;
+    background:var(--sidebar);
+    border-right:1px solid var(--border);
+    padding:14px 0;
+    font-family:var(--mono);
+    font-size:13px;
+  }
+  .sidebar .root-label{
+    padding:0 16px 10px;
+    color:var(--text-muted);
+    letter-spacing:.04em;
+    font-size:11px;
+    text-transform:uppercase;
+  }
+  .tree-item, .tree-folder-label{
+    display:flex;align-items:center;gap:7px;
+    padding:6px 16px;
+    cursor:pointer;
+    color:var(--text-muted);
+    white-space:nowrap;
+    user-select:none;
+  }
+  .tree-item:hover, .tree-folder-label:hover{background:#1d2129;color:var(--text);}
+  .tree-item.active{background:#20242e;color:var(--blue);border-left:2px solid var(--blue);padding-left:14px;}
+  .tree-folder .tree-children{padding-left:14px;}
+  .chev{display:inline-block;width:10px;color:var(--text-faint);transition:transform .15s;}
+  .tree-folder.open > .tree-folder-label .chev{transform:rotate(90deg);}
+  .tree-folder .tree-children{display:none;}
+  .tree-folder.open .tree-children{display:block;}
+  .file-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+
+  /* Tabs */
+  .tabs{
+    display:flex;
+    background:#15181e;
+    border-bottom:1px solid var(--border);
+    font-family:var(--mono);
+    font-size:12.5px;
+    overflow-x:auto;
+  }
+  .tab{
+    padding:9px 14px;
+    border-right:1px solid var(--border);
+    color:var(--text-muted);
+    cursor:pointer;
+    white-space:nowrap;
+    display:flex;align-items:center;gap:8px;
+  }
+  .tab .file-dot{width:6px;height:6px;border-radius:50%;}
+  .tab.active{background:var(--panel);color:var(--text);border-top:2px solid var(--amber);margin-top:-1px;}
+  .tab:hover{color:var(--text);}
+
+  /* Content pane */
+  .pane{
+    flex:1;
+    padding:28px 32px;
+    overflow-y:auto;
+    max-height:640px;
+    animation:fadein .25s ease;
+  }
+  @keyframes fadein{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
+
+  .pane h1{
+    font-family:var(--mono);
+    font-size:20px;
+    color:var(--text);
+    margin:0 0 4px;
+  }
+  .pane h1 .hash{color:var(--text-faint);margin-right:8px;}
+  .pane .sub{color:var(--text-muted);font-size:13.5px;margin-bottom:22px;}
+  .pane h2{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--amber);
+    text-transform:uppercase;
+    letter-spacing:.05em;
+    margin:26px 0 12px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .pane h2::before{content:"//";color:var(--text-faint);}
+  .pane p{line-height:1.75;color:var(--text);font-size:14.5px;margin:0 0 14px;}
+  .pane ul{margin:0 0 4px;padding-left:20px;}
+  .pane li{line-height:1.7;color:var(--text);font-size:14.5px;margin-bottom:7px;}
+  .pane li::marker{color:var(--blue);}
+
+  .quickstats{
+    display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px;
+  }
+  .stat{
+    font-family:var(--mono);font-size:12px;
+    background:#0f1216;border:1px solid var(--border);border-radius:6px;
+    padding:7px 12px;color:var(--text-muted);
+  }
+  .stat b{color:var(--green);}
+
+  /* JSON skills view */
+  .jsonblock{font-family:var(--mono);font-size:13.5px;line-height:1.9;}
+  .jsonblock .k{color:var(--blue);}
+  .jsonblock .s{color:var(--green);}
+  .jsonblock .p{color:var(--text-faint);}
+  .jsonblock .b{color:var(--text-muted);}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px;}
+  .chip{
+    font-family:var(--mono);font-size:12px;
+    background:#0f1216;border:1px solid var(--border);
+    color:var(--text);padding:5px 10px;border-radius:5px;
+  }
+
+  /* Git-log style experience */
+  .commit{
+    border-left:2px solid var(--border);
+    padding:2px 0 22px 20px;
+    margin-left:5px;
+    position:relative;
+  }
+  .commit::before{
+    content:"";position:absolute;left:-6px;top:4px;
+    width:10px;height:10px;border-radius:50%;
+    background:var(--panel);border:2px solid var(--green);
+  }
+  .commit:last-child{border-left:2px solid transparent;padding-bottom:0;}
+  .commit-head{font-family:var(--mono);font-size:13px;color:var(--text-muted);margin-bottom:4px;}
+  .commit-head .hash{color:var(--amber);}
+  .commit-title{font-size:15.5px;font-weight:600;color:var(--text);margin-bottom:2px;font-family:var(--sans);}
+  .commit-meta{font-family:var(--mono);font-size:12px;color:var(--text-faint);margin-bottom:10px;}
+  .commit-meta .cur{color:var(--green);}
+
+  /* Project cards as code comments */
+  .projcard{
+    background:#0f1216;border:1px solid var(--border);border-radius:8px;
+    padding:16px 18px;margin-bottom:14px;font-family:var(--mono);font-size:13px;line-height:1.75;
+  }
+  .projcard .cm{color:var(--text-faint);}
+  .projcard .fn{color:var(--blue);}
+  .projcard .desc{color:var(--text);font-family:var(--sans);font-size:14px;margin-top:6px;}
+
+  /* status bar */
+  .statusbar{
+    display:flex;justify-content:space-between;align-items:center;
+    background:#181c23;border-top:1px solid var(--border);
+    padding:7px 16px;font-family:var(--mono);font-size:11.5px;color:var(--text-muted);
+  }
+  .statusbar .left, .statusbar .right{display:flex;gap:16px;align-items:center;}
+  .statusbar a{color:var(--text-muted);}
+  .statusbar a:hover{color:var(--blue);}
+  .build-pass{color:var(--green);}
+  .build-pass::before{content:"● ";}
+
+  @media (max-width:720px){
+    .ide-body{flex-direction:column;}
+    .sidebar{width:100%;border-right:none;border-bottom:1px solid var(--border);max-height:220px;overflow-y:auto;}
+    .pane{padding:22px 18px;max-height:none;}
+    .statusbar{flex-wrap:wrap;gap:6px;}
+    .hero{padding:32px 16px 8px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="term">
+    <div class="dot-row"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+    <div><span class="prompt">$</span> whoami <span class="caret" id="caret1"></span></div>
+    <div id="bootline2" class="out">&gt; <span class="hero-name">Mehnaaz Ansari</span> — Tech Lead, Full-Stack Engineering</div>
+    <div id="bootline3" class="out">&gt; 17+ yrs experience · .NET / Azure / Angular · currently shipping at Gov2Biz</div>
+  </div>
+</div>
+
+<div class="ide-wrap">
+  <div class="ide">
+    <div class="titlebar">
+      <div class="dot-row"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span></div>
+      <span class="file-label">mehnaaz-ansari <span class="ext">/ resume.workspace</span></span>
+    </div>
+    <div class="ide-body">
+      <div class="sidebar" id="sidebar"></div>
+      <div style="flex:1;display:flex;flex-direction:column;min-width:0;">
+        <div class="tabs" id="tabs"></div>
+        <div class="pane" id="pane"></div>
+      </div>
+    </div>
+    <div class="statusbar">
+      <div class="left">
+        <span>⎇ main</span>
+        <span class="build-pass">build passing</span>
+        <span>UTF-8</span>
+      </div>
+      <div class="right">
+        <a href="tel:+918850193567">📞 +91 88501 93567</a>
+        <a href="mailto:naazzanhem@gmail.com">✉ naazzanhem@gmail.com</a>
+        <a href="https://linkedin.com/in/mehnaaz-ansari-905bb42b" target="_blank" rel="noopener">in/mehnaaz-ansari</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ---------------- boot animation ---------------- */
+setTimeout(()=>{document.getElementById('caret1').style.display='none';document.getElementById('bootline2').style.opacity=1;},900);
+setTimeout(()=>{document.getElementById('bootline3').style.opacity=1;},1500);
+
+/* ---------------- content data ---------------- */
+const FILES = {
+  "readme": {
+    label:"README.md", dot:"var(--blue)", folder:null,
+    tab:"README.md",
+    render:()=>`
+      <h1><span class="hash">#</span>Mehnaaz Ansari</h1>
+      <div class="sub">Tech Lead · Full-Stack Engineer (.NET / Azure / Angular) · Mumbai, India</div>
+      <div class="quickstats">
+        <div class="stat"><b>17+ yrs</b> software engineering</div>
+        <div class="stat"><b>3+ yrs</b> team leadership</div>
+        <div class="stat"><b>2 spillovers</b> across all managed sprints</div>
+        <div class="stat">open to <b>remote / hybrid</b></div>
+      </div>
+      <h2>Summary</h2>
+      <p>Full-stack Tech Lead with 17+ years designing and shipping software for enterprise IT services and BPO platforms. Currently runs sprint teams end-to-end — grooming user stories, reviewing code, and owning production deployment — with a track record of just two spillovers across three-plus years of dedicated leadership.</p>
+      <p>Works fluently across the full SDLC — analysis, design, build, test, support — and translates business requirements into accurate estimates while keeping architects, PMs, and stakeholders aligned on technical approach.</p>
+      <h2>Why a Tech Lead role</h2>
+      <p>Adapts quickly to new stacks and looks for teams where modern tooling meets real ownership — prototyping ideas, setting the standards a team codes against, and staying hands-on through delivery.</p>
+      <p style="color:var(--text-muted);font-size:13px;">→ open <span style="color:var(--blue)">experience/</span> for the commit history, or <span style="color:var(--blue)">skills.json</span> for the stack.</p>
+    `
+  },
+  "skills": {
+    label:"skills.json", tab:"skills.json",
+    render:()=>`
+      <h1><span class="hash">#</span>skills.json</h1>
+      <div class="sub">Technical stack, grouped the way a codebase would import it</div>
+      <div class="jsonblock">
+      <span class="p">{</span><br>
+      &nbsp;&nbsp;<span class="k">"languages"</span><span class="p">:</span> <span class="s">["C#", "VB.NET", "TypeScript"]</span><span class="p">,</span><br>
+      &nbsp;&nbsp;<span class="k">"microsoftStack"</span><span class="p">:</span> <span class="s">["ASP.NET", "ASP.NET Core", "MVC", "Web API", "WCF", "Entity Framework", "LINQ", "Web Forms"]</span><span class="p">,</span><br>
+      &nbsp;&nbsp;<span class="k">"frontend"</span><span class="p">:</span> <span class="s">["AngularJS", "KnockoutJS", "Bootstrap", "HTML5", "CSS3", "jQuery", "JSON"]</span><span class="p">,</span><br>
+      &nbsp;&nbsp;<span class="k">"exploring"</span><span class="p">:</span> <span class="s">["React JS", "Python", "Node.js"]</span><span class="p">,</span><br>
+      &nbsp;&nbsp;<span class="k">"database"</span><span class="p">:</span> <span class="s">["MSSQL", "PostgreSQL", "Oracle", "Excel"]</span><span class="p">,</span><br>
+      &nbsp;&nbsp;<span class="k">"cloudAndDevOps"</span><span class="p">:</span> <span class="s">["Azure Web Services", "Azure Data Factory", "Azure DevOps", "CI/CD pipelines"]</span><span class="p">,</span><br>
+      &nbsp;&nbsp;<span class="k">"versionControl"</span><span class="p">:</span> <span class="s">["Bitbucket", "TortoiseSVN", "SourceGear Vault"]</span><span class="p">,</span><br>
+      &nbsp;&nbsp;<span class="k">"processAndTools"</span><span class="p">:</span> <span class="s">["Agile / Scrum", "Waterfall", "JIRA", "Confluence"]</span><br>
+      <span class="p">}</span>
+      </div>
+      <h2>Certifications</h2>
+      <ul>
+        <li>.NET Certificate — NIIT</li>
+        <li>Oracle 9i SQL Certificate</li>
+      </ul>
+    `
+  },
+  "leadership": {
+    label:"leadership.md", tab:"leadership.md",
+    render:()=>`
+      <h1><span class="hash">#</span>leadership.md</h1>
+      <div class="sub">How the team gets run, day to day</div>
+      <h2>Leading the sprint</h2>
+      <ul>
+        <li>Runs sprint teams with just <b style="color:var(--green)">2 spillovers</b> across 3+ years of ownership</li>
+        <li>Grooms and scopes user stories with the team before commitment</li>
+        <li>Runs code reviews to hold the team to architectural standards</li>
+        <li>Mentors and coaches team members toward maximum productivity</li>
+        <li>Owns code merges at sprint close and sets branching strategy in Bitbucket</li>
+        <li>Ships through Azure DevOps CI/CD, and presents demos directly to stakeholders</li>
+      </ul>
+      <h2>Managing the delivery</h2>
+      <ul>
+        <li>Turns business requirements into accurate development estimates</li>
+        <li>Flags timeline risk early and coordinates mitigation across teams</li>
+        <li>Bridges QA and delivery teams to keep releases smooth</li>
+        <li>Runs JIRA and Confluence as the source of truth for status and docs</li>
+      </ul>
+    `
+  },
+  "gov2biz": {
+    label:"gov2biz.log", tab:"gov2biz.log", dot:"var(--green)",
+    render:()=>`
+      <h1><span class="hash">#</span>experience / gov2biz.log</h1>
+      <div class="commit">
+        <div class="commit-head"><span class="hash">commit</span> <span class="hash" style="color:var(--amber)">current</span></div>
+        <div class="commit-title">Full-Stack Developer — Gov2Biz</div>
+        <div class="commit-meta"><span class="cur">Jan 2025 – Present</span> · 7+ months</div>
+        <ul>
+          <li>Builds and maintains a citizen-facing bill payments platform, with a focus on authorization and authentication</li>
+          <li>Triages and fixes production bugs across the .NET Core / ASP.NET stack</li>
+          <li>Runs JIRA to track and document work across the team</li>
+          <li>Extends and enhances existing projects and public-facing websites</li>
+        </ul>
+        <div class="commit-meta">stack: .NET Core · ASP.NET · Web API · C# · Entity Framework · MVC · LINQ · MSSQL · PostgreSQL · HTML/CSS/JS</div>
+      </div>
+    `
+  },
+  "concentrix": {
+    label:"concentrix.log", tab:"concentrix.log", dot:"var(--blue)",
+    render:()=>`
+      <h1><span class="hash">#</span>experience / concentrix.log</h1>
+      <div class="commit">
+        <div class="commit-head"><span class="hash">commit</span> <span class="hash" style="color:var(--amber)">a1e4f2c</span></div>
+        <div class="commit-title">Team / Tech Lead → Sr. Software Engineer — Concentrix</div>
+        <div class="commit-meta">Jan 2018 – Dec 2024 · 7 yrs · led the sprint team for the final 4+ years</div>
+        <ul>
+          <li>Owned a sprint team end-to-end: grooming, estimation, code review, and delivery</li>
+          <li>Prototyped applications to pitch ideas to business stakeholders before build</li>
+          <li>Built and shipped through Azure CI/CD for faster, safer releases</li>
+          <li>Documented decisions and process in Confluence; tracked work in JIRA</li>
+          <li>Led complex employee HR and performance-data migrations, including large multi-team EPICs</li>
+        </ul>
+        <div class="commit-meta">stack: ASP.NET · Web API · Web Services · C# · Entity Framework · KnockoutJS · MVC · LINQ · MSSQL</div>
+      </div>
+    `
+  },
+  "convergys": {
+    label:"convergys.log", tab:"convergys.log", dot:"var(--blue)",
+    render:()=>`
+      <h1><span class="hash">#</span>experience / convergys.log</h1>
+      <div class="commit">
+        <div class="commit-head"><span class="hash">commit</span> <span class="hash" style="color:var(--amber)">7c9a03d</span></div>
+        <div class="commit-title">Software Engineer — Convergys</div>
+        <div class="commit-meta">Jan 2016 – Dec 2017 · 2 yrs</div>
+        <ul>
+          <li>Built applications on MVC, Web Services, and MSSQL</li>
+          <li>Integrated AngularJS and Node.js/NPM into ASP.NET Core to ship new modules</li>
+        </ul>
+        <div class="commit-meta">stack: MVC · C# · AngularJS · Node.js · NPM · ASP.NET Core · MSSQL</div>
+      </div>
+    `
+  },
+  "streamglobal": {
+    label:"stream-global.log", tab:"stream-global.log", dot:"var(--blue)",
+    render:()=>`
+      <h1><span class="hash">#</span>experience / stream-global.log</h1>
+      <div class="commit">
+        <div class="commit-head"><span class="hash">commit</span> <span class="hash" style="color:var(--amber)">e01b88a</span></div>
+        <div class="commit-title">Sr. Software Engineer — Stream Global Services</div>
+        <div class="commit-meta">Feb 2008 – Dec 2015 · 7 yrs 10 mo</div>
+        <ul>
+          <li>Built a Windows desktop application using VB.NET, XML, and MSSQL</li>
+          <li>Designed and coded web applications with HTML, CSS, VB.NET, and MSSQL</li>
+          <li>Wrote server-side libraries and modules used across multiple internal systems</li>
+        </ul>
+        <div class="commit-meta">stack: VB.NET · XML · HTML · CSS · MSSQL</div>
+      </div>
+    `
+  },
+  "lia": {
+    label:"lia.js", tab:"lia.js", dot:"var(--amber)",
+    render:()=>`
+      <h1><span class="hash">#</span>projects / lia.js</h1>
+      <div class="projcard">
+        <span class="cm">/** Lia — utility bill payments portal */</span><br>
+        <span class="fn">function</span> Lia() {}<br><br>
+        <div class="desc">A web portal where users pay utility bills through an AI-assisted flow. Admins sign in to view reports and configure settings per site.</div>
+      </div>
+      <div class="projcard">
+        <span class="cm">/** AMCO — licensing platform */</span><br>
+        <span class="fn">function</span> AMCO() {}<br><br>
+        <div class="desc">A web application for applying for and managing licenses. Primary focus was integration work and bug fixes.</div>
+      </div>
+    `
+  },
+  "pulse": {
+    label:"pulse.js", tab:"pulse.js", dot:"var(--amber)",
+    render:()=>`
+      <h1><span class="hash">#</span>projects / pulse.js</h1>
+      <div class="projcard">
+        <span class="cm">/** PULSE — performance & coaching platform (Agile, Azure) */</span><br>
+        <span class="fn">function</span> Pulse() {}<br><br>
+        <div class="desc">A one-stop system integrating multiple modules for real-time performance measurement, quality-audit-driven coaching schedules, and live reporting. Built with an Azure-hosted stack and a SQL Server backend, delivered using Agile methodology.</div>
+      </div>
+      <div class="projcard">
+        <span class="cm">/** e-Coaching — coaching insights for leadership */</span><br>
+        <span class="fn">function</span> eCoaching() {}<br><br>
+        <div class="desc">Delivers detailed employee coaching reports to senior leadership.</div>
+      </div>
+    `
+  },
+  "misc": {
+    label:"legacy-systems.js", tab:"legacy-systems.js", dot:"var(--amber)",
+    render:()=>`
+      <h1><span class="hash">#</span>projects / legacy-systems.js</h1>
+      <div class="projcard">
+        <span class="cm">/** SHIP — desktop app for Team Leads & HR */</span><br>
+        <span class="fn">function</span> SHIP() {}<br>
+        <div class="desc">Windows desktop application used by Team Lead-and-above roles and the HR department.</div>
+      </div>
+      <div class="projcard">
+        <span class="cm">/** ImportOracleHRMS — scheduled HR data sync */</span><br>
+        <span class="fn">function</span> ImportOracleHRMS() {}<br>
+        <div class="desc">Scheduled library that pulls employee data from PeopleSoft HRMS, validates it, and syncs it into the MSSQL database behind SHIP.</div>
+      </div>
+      <div class="projcard">
+        <span class="cm">/** ImportExportLibrary — cross-server metrics sync */</span><br>
+        <span class="fn">function</span> ImportExportLibrary() {}<br>
+        <div class="desc">Moves employee metrics and call data between servers for internal and external clients reviewing the Stargazer dashboard.</div>
+      </div>
+      <div class="projcard">
+        <span class="cm">/** SHIPWebPortal — self-service HR portal */</span><br>
+        <span class="fn">function</span> SHIPWebPortal() {}<br>
+        <div class="desc">Web application letting employees verify their personal and attendance details.</div>
+      </div>
+      <div class="projcard">
+        <span class="cm">/** Stargazer — live call-data dashboard */</span><br>
+        <span class="fn">function</span> Stargazer() {}<br>
+        <div class="desc">Web application displaying real-time call data across sites for the same client on one screen.</div>
+      </div>
+    `
+  },
+  "education": {
+    label:"education.md", tab:"education.md",
+    render:()=>`
+      <h1><span class="hash">#</span>education.md</h1>
+      <h2>Degree</h2>
+      <ul>
+        <li>B.Com — Maharashtra College, Mumbai University (2006)</li>
+      </ul>
+      <h2>Schooling</h2>
+      <ul>
+        <li>SSC — St. Joseph's High School (2001)</li>
+      </ul>
+      <h2>Certifications</h2>
+      <ul>
+        <li>.NET Certificate — NIIT</li>
+        <li>Oracle 9i SQL Certificate</li>
+      </ul>
+    `
+  },
+  "contact": {
+    label:"contact.md", tab:"contact.md",
+    render:()=>`
+      <h1><span class="hash">#</span>contact.md</h1>
+      <div class="chips">
+        <a class="chip" href="tel:+918850193567">📞 +91 88501 93567</a>
+        <a class="chip" href="mailto:naazzanhem@gmail.com">✉ naazzanhem@gmail.com</a>
+        <a class="chip" href="https://linkedin.com/in/mehnaaz-ansari-905bb42b" target="_blank" rel="noopener">🔗 linkedin.com/in/mehnaaz-ansari</a>
+      </div>
+      <p style="color:var(--text-muted);font-size:13.5px;">Based in Mumbai, India · open to remote and hybrid Tech Lead roles.</p>
+    `
+  }
+};
+
+const TREE = [
+  {key:"readme"},
+  {key:"skills"},
+  {key:"leadership"},
+  {folder:"experience", children:["gov2biz","concentrix","convergys","streamglobal"]},
+  {folder:"projects", children:["lia","pulse","misc"]},
+  {key:"education"},
+  {key:"contact"}
+];
+
+let openTabs = ["readme"];
+let active = "readme";
+
+function fileRow(key, indent){
+  const f = FILES[key];
+  return `<div class="tree-item" data-key="${key}" style="${indent?'padding-left:'+indent+'px':''}">
+    <span class="file-dot" style="background:${f.dot||'var(--text-faint)'}"></span>${f.label}
+  </div>`;
+}
+
+function buildSidebar(){
+  let html = `<div class="root-label">📁 mehnaaz-ansari</div>`;
+  TREE.forEach(node=>{
+    if(node.key){
+      html += fileRow(node.key);
+    } else {
+      html += `<div class="tree-folder open">
+        <div class="tree-folder-label"><span class="chev">▸</span>📁 ${node.folder}</div>
+        <div class="tree-children">${node.children.map(k=>fileRow(k,30)).join("")}</div>
+      </div>`;
+    }
+  });
+  document.getElementById('sidebar').innerHTML = html;
+  document.querySelectorAll('.tree-item').forEach(el=>{
+    el.addEventListener('click', ()=>openFile(el.dataset.key));
+  });
+  document.querySelectorAll('.tree-folder-label').forEach(el=>{
+    el.addEventListener('click', ()=>el.parentElement.classList.toggle('open'));
+  });
+}
+
+function buildTabs(){
+  document.getElementById('tabs').innerHTML = openTabs.map(key=>{
+    const f = FILES[key];
+    return `<div class="tab ${key===active?'active':''}" data-key="${key}">
+      <span class="file-dot" style="background:${f.dot||'var(--text-faint)'}"></span>${f.tab}
+    </div>`;
+  }).join("");
+  document.querySelectorAll('.tab').forEach(el=>{
+    el.addEventListener('click', ()=>openFile(el.dataset.key));
+  });
+}
+
+function openFile(key){
+  active = key;
+  if(!openTabs.includes(key)){
+    openTabs.push(key);
+    if(openTabs.length > 5) openTabs.shift();
+  }
+  document.querySelectorAll('.tree-item').forEach(el=>el.classList.toggle('active', el.dataset.key===key));
+  buildTabs();
+  document.getElementById('pane').innerHTML = FILES[key].render();
+  document.getElementById('pane').scrollTop = 0;
+}
+
+buildSidebar();
+buildTabs();
+openFile('readme');
+document.querySelector('.tree-item[data-key="readme"]').classList.add('active');
+</script>
+</body>
+</html>
